@@ -350,7 +350,7 @@ function albumsForSource(){
     if(!ids.length) return DATA.albums.slice();
     return ids.map(albumById).filter(Boolean);
   }
-  return DATA.albums.filter(a => a.collected) || DATA.albums.slice();
+  return DATA.albums.filter(a => a.collected).sort((a,b) => String(b.subTime||'').localeCompare(String(a.subTime||'')));
 }
 
 function renderList(){
